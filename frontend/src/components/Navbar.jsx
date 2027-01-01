@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+
+const linkStyle = ({ isActive }) => (isActive ? "font-bold underline" : "");
 
 export default function Navbar() {
   return (
@@ -8,10 +10,18 @@ export default function Navbar() {
       </Link>
 
       <div className="flex flex-wrap gap-6">
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/dashboard">Dashboard</Link>
-        <Link to="/login">Login</Link>
+        <NavLink to="/" className={linkStyle}>
+          Home
+        </NavLink>
+        <NavLink to="/about" className={linkStyle}>
+          About
+        </NavLink>
+        <NavLink to="/dashboard" className={linkStyle}>
+          Dashboard
+        </NavLink>
+        <NavLink to="/login" className={linkStyle}>
+          Login
+        </NavLink>
       </div>
 
       <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200">

@@ -1,30 +1,26 @@
-import { BrowserRouter } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Card from "./components/Card";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Navbar />
-      <Hero />
-      <section className="grid grid-cols-1 gap-6 px-6 py-8 md:grid-cols-3">
-        <Card
-          title="Just describe it"
-          description="AI turns your words into a clear complaint."
-          action="View"
-        />
-        <Card
-          title="Track every step"
-          description="Follow it until you confirm the fix."
-          action="View"
-        />
-        <Card
-          title="Never miss a notice"
-          description="See society updates in one place."
-          action="View"
-        />
-      </section>
+      <div className="flex min-h-screen flex-col">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
